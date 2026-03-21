@@ -58,7 +58,12 @@ img {
     margin: 0 auto;
     padding: 0 1rem;
 }
-
+/* ✅ FIX NAVBAR LEFT ALIGN ISSUE */
+.header .wrapper {
+    max-width: 100%;     /* 🔥 FULL WIDTH */
+    margin: 0;           /* 🔥 REMOVE CENTERING */
+    padding: 0 clamp(1rem, 4vw, 2rem);     /* adjust spacing */
+}
 section {
     padding: 5rem 0;
     position: relative;
@@ -163,7 +168,7 @@ h2.sub-heading::after {
     background: rgba(10, 25, 47, 0.85);
     backdrop-filter: blur(10px);
     z-index: 1000;
-    padding: 1.2rem 0;
+    padding: 1.2rem 1rem;
     transition: top 0.3s;
 }
 
@@ -179,6 +184,10 @@ h2.sub-heading::after {
     font-weight: 500;
     color: var(--accent-color);
     text-decoration: none;
+     background: none;      /* 🔥 remove box */
+    padding: 0;            /* 🔥 remove spacing */
+    border: none;          /* 🔥 remove border */
+    box-shadow: none; 
 }
 
 .nav {
@@ -220,7 +229,7 @@ h2.sub-heading::after {
 
     line-height: 1;
     /* 🔥 PERFECT ALIGNMENT */
-
+    transform: translateY(-4px);
     transition: all 0.3s ease;
 }
 
@@ -234,13 +243,16 @@ h2.sub-heading::after {
 }
 
 #hero {
-    min-height: 100vh;
+    height: auto;
+    min-height: fit-content;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     background-color: var(--bg-dark);
     box-sizing: border-box;
     position: relative;
     overflow: hidden;
+    padding-top: 120px; 
+    padding-bottom: 0;
 }
 
 #hero .wrapper {
@@ -297,16 +309,17 @@ h2.sub-heading::after {
 #hero {
     min-height: 100vh;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     position: relative;
     overflow: hidden;
     text-align: center;
+    padding-top: 120px;
 }
 
 .hero-bg-text {
     position: absolute;
-    top: 55%;
+    top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     width: 100%;
@@ -360,15 +373,15 @@ h2.sub-heading::after {
 }
 
 .hero-photo {
-    width: 480px;
-    height: 520px;
+    width: 430px;
+    height: 430px;
     /* 👈 little taller looks better */
     border-radius: 12px;
     /* 👈 soft rectangle */
     position: relative;
     z-index: 2;
     margin: auto;
-    transform: translateY(40px);
+    transform: translateY(0);
     transition: transform .4s ease;
 
 }
@@ -1951,4 +1964,49 @@ footer {
 .premium-proj-links a:hover {
   background: var(--accent-color);
   color: #0a192f;
+}
+.header .logo {
+    font-family: var(--font-headings);
+    font-size: 2.2rem;   /* bigger clean logo */
+    font-weight: 700;
+    color: var(--accent-color);
+    text-decoration: none;
+    
+    /* ❌ remove box */
+  letter-spacing: 2px;
+
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+   
+}
+.header .logo:hover {
+    color: #8affea; /* lighter accent */
+    transform: translateY(-2px);
+}
+.nav {
+    margin-left: auto;
+}
+/* hover effect */
+
+
+/* make space properly */
+.header .wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 0.3rem;
+}
+@media(max-width:768px) {
+    .header .logo {
+        font-size: 1.5rem;
+        padding: 5px 10px;
+    }
+}
+#about {
+    padding-top: 1.5rem;   /* reduce gap */
+}
+#about h2 {
+    margin-bottom: 2.5rem;
 }
