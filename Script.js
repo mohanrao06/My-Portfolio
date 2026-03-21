@@ -3,7 +3,7 @@ AOS.init({ duration: 800, once: true, offset: 50 });
 
 // Initialize Typed.js for the hero section tagline
 var typed = new Typed('#typed-text', {
-    strings: ["Web Developer", "AI Enthusiast"],
+    strings: ["Data Scientist", "Data Analyst","AI Enthusiast","Backend Engineer"],
     typeSpeed: 70,
     backSpeed: 50,
     loop: true
