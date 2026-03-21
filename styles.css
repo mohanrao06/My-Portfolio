@@ -2004,9 +2004,3 @@ footer {
         padding: 5px 10px;
     }
 }
-#about {
-    padding-top: 1.5rem;   /* reduce gap */
-}
-#about h2 {
-    margin-bottom: 2.5rem;
-}
